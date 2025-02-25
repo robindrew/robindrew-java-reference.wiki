@@ -9,7 +9,7 @@ A list is essentially an object representation of a primitive array. There are v
 ### ArrayList
 The ArrayList implementation is by far the most commonly used and is backed by an array. As elements are added, a new array is allocated and the contents copied.
 * **Efficient**: add() or remove() from the **end** of the list. Calling get() and set() by index.
-* <code style="text-color:blue">**Inefficient**</code>: Adding to or removing from arbitrary positions in the list, particularly near the head are expensive operations. Ideally always add and remove from the end of the list.
+* <code style="color:blue">**Inefficient**</code>: Adding to or removing from arbitrary positions in the list, particularly near the head are expensive operations. Ideally always add and remove from the end of the list.
 
 ### LinkedList
 The LinkedList implementation is backed by a linked list of objects. It is notable that it is efficient to add or remove elements from the beginning or end, or during iteration unlike the ArrayList.
