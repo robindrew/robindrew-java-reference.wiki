@@ -4,7 +4,7 @@ There are three major [Collection](https://docs.oracle.com/en/java/javase/21/doc
 * [Map](#map)
 
 # List
-A list is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
+A [List](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html) is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
 
 ### ArrayList
 The ArrayList implementation is by far the most commonly used and is backed by an array. As elements are added, a new larger array is allocated as necessary and the contents copied.
@@ -36,6 +36,6 @@ The LinkedList implementation is backed by a linked list of objects.
 * **`Inefficient`**: Index based operations like `get()` and `set()` are generally expensive operations.
 
 # Set
-A list is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
+A [Set](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html) is a collection of _unique_ objects of the same type.
 
 # Map
