@@ -156,6 +156,12 @@ The [TreeMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/
 
 * **`Sorting`**: Entries are sorted by **Natural Order** or the **Comparator** provided in the constructor
 
+### ConcurrentHashMap
+The [ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) implementation is **thread-safe** map. It uses lock striping to improve concurrent access.
+
+* **`Thread-Safe`**
+* **`Sorting`**: Elements are **not sorted**
+
 ### ConcurrentSkipListMap
 The [ConcurrentSkipListMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentSkipListMap.html) implementation is **thread-safe** map with entries sorted by key. It is a concurrent implementation of [skip-lists](https://en.wikipedia.org/wiki/Skip_list).
 
