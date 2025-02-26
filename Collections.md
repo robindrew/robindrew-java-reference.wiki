@@ -208,5 +208,30 @@ map.put("Numbers", 3);
 Assertions.assertEquals(Set.of(1, 2, 3), map.get("Numbers"));
 ```
 
+### MultimapBuilder
+The [MultimapBuilder](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.html) provides the most flexible way to create a multimap with the exact properties you need.
 
+Keys:
+* [hashKeys()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.html#hashKeys())
+* [linkedHashKeys()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.html#linkedHashKeys())
+* [treeKeys()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.html#treeKeys())
+* [enumKeys()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.html#enumKeys(java.lang.Class))
+
+Values:
+* [arrayListValues()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.MultimapBuilderWithKeys.html#arrayListValues()) - ListMultimap
+* [linkedListValues()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.MultimapBuilderWithKeys.html#linkedListValues()) - ListMultimap
+* [hashSetValues()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.MultimapBuilderWithKeys.html#hashSetValues()) - SetMultimap
+* [linkedHashSetValues()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.MultimapBuilderWithKeys.html#linkedHashSetValues()) - SetMultimap
+* [treeSetValues()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.MultimapBuilderWithKeys.html#treeSetValues()) - SetMultimap
+* [enumSetValues()](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/MultimapBuilder.MultimapBuilderWithKeys.html#enumSetValues(java.lang.Class)) - SetMultimap
+
+
+```java
+// Build a multimap with tree sorted keys and an ArrayList for values
+ListMultimap<String, Integer> map = MultimapBuilder.treeKeys().arrayListValues().build();
+
+// Build a multimap with enum keys and a LinkedHashSet for values
+SetMultimap<TimeUnit, Double> map = MultimapBuilder.enumKeys(TimeUnit.class).linkedHashSetValues().build();
+
+```
 
