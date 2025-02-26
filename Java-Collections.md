@@ -35,6 +35,11 @@ The [LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/ja
 * **`Efficient`**: Calling `add()` or `remove()` from the **beginning** or **end** of the list. Also adding or removing during iteration.
 * **`Inefficient`**: Index based operations like `get()` and `set()` are generally expensive operations.
 
+### CopyOnWriteArrayList
+The [CopyOnWriteArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html) implementation is a **thread-safe** list. Copy-on-write data structures are optimal for use in multi-threaded environments where data is read very frequently, and only updated occasionally.
+* **`Efficient`**: Read operations are very efficient. They are lock-free, supporting any number of simultanious threads, and provide the same characteristics as [ArrayList](#arraylist).
+* **`Inefficient`**: Write operations are very expensive. They are synchronized and involve cloning the underlying array. They should be called sparingly and bulk write operations should be preferred.
+
 # Set
 A [Set](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html) is a collection of _unique_ objects of the same type. Attempts to add a duplicate element will fail (without an error).
 
@@ -100,5 +105,11 @@ Assertions.assertTrue("[1,2,3]", set.toString());
 
 ```
 
+### CopyOnWriteArraySet
+The [CopyOnWriteArraySet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArraySet.html) implementation is a **thread-safe** set. Copy-on-write data structures are optimal for use in multi-threaded environments where data is read very frequently, and only updated occasionally.
+* **`Sorting`**: Elements are sorted by **Insertion Order**
+
+* **`Efficient`**: Read operations are very efficient. They are lock-free, supporting any number of simultanious threads, and provide the same characteristics as [ArrayList](#arraylist).
+* **`Inefficient`**: Write operations are very expensive. They are synchronized and involve cloning the underlying array. They should be called sparingly and bulk write operations should be preferred.
 
 # Map
