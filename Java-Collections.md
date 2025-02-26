@@ -145,3 +145,13 @@ Assertions.assertEquals(2, map.get("Two"));
 Assertions.assertEquals(3, map.get("Three"));
 
 ```
+
+### LinkedHashMap
+The [LinkedHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html) implementation is the same as HashMap, but it maintains insertion ordering of entries as they are added.
+
+* **`Sorting`**: Entries are sorted by **Insertion Order**
+
+### TreeMap
+The [TreeMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html) implementation is map with entries sorted by key. It is an implementation of a [red-black](https://en.wikipedia.org/wiki/Red%E2%80%93black_tree) binary search tree.
+
+* **`Sorting`**: Entries are sorted by **Natural Order** or the **Comparator** provided in the constructor
