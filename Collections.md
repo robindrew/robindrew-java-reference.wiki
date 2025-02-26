@@ -26,6 +26,7 @@ Core java provides a number of useful ways build and operate on lists.
 | Sort the elements in a list (natural ordering) | `<E extends Comparable<? super E>> void Collections.sort(List<E> list)` |
 | Sort the elements in a list (by comparator) | `<E> void Collections.sort(List<E> list, Comparator<? super E> comparator)` |
 
+***
 
 ### ArrayList
 The [ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html) implementation is by far the most commonly used and is backed by an array. As elements are added, a new larger array is allocated as necessary and the contents copied.
@@ -68,6 +69,20 @@ A [Set](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/S
 * **`Elements`**: Should be immutable
 * **`Elements`**: Must implement hashCode() and equals() correctly
 * **`Elements`**: Some sets require the elements are [Comparable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html) (for sorting)
+
+Core java provides a number of useful ways build and operate on lists.
+
+| Description | Code |
+| -------- | ------- |
+| An empty immutable set | `Collections.EMPTY_SET` |
+| An empty immutable set | `<E> Set<E> Collections.emptySet()` |
+| An empty immutable set | `<E> Set<E> Set.of()` |
+| An immutable set (from array) | `<E> Set<E> Set.of(E... elements)` |
+| An immutable set (from collection) | `<E> Set<E> Set.of(Collection<? extends E> elements)` |
+| An unmodifiable view of a set | `<E> List<E> Collections.unmodifiableSet(List<? extends E> list)` |
+| A thread-safe view of a set | `<E> List<E> Collections.synchronizedSet(List<? extends E> list)` |
+
+***
 
 ### HashSet
 The [HashSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html) implementation is backed by a [HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) internally.
