@@ -7,6 +7,26 @@ There are three major [Collection](https://docs.oracle.com/en/java/javase/21/doc
 # List
 A [List](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html) is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
 
+Core java provides a number of useful ways build and operate on lists.
+
+| Description | Code |
+| -------- | ------- |
+| An empty immutable list | `Collections.EMPTY_LIST` |
+| An empty immutable list | `<E> List<E> Collections.emptyList()` |
+| An empty immutable list | `<E> List<E> List.of()` |
+| An immutable list (from array) | `<E> List<E> List.of(E... elements)` |
+| An immutable list (from collection) | `<E> List<E> List.of(Collection<? extends E> elements)` |
+| An unmodifiable view of a list | `<E> List<E> Collections.unmodifiableList(List<? extends E> list)` |
+| A thread-safe view of a list | `<E> List<E> Collections.synchronizedList(List<? extends E> list)` |
+| Replace all elements in a list with a single element | `<E> void Collections.fill(List<? super E> list, T replacement)` |
+| Converts an Enumeration to an ArrayList | `<E> ArrayList<E> Collections.list(Enumeration<E> enumeration)` |
+| Reverse the elements in a list | `void Collections.reverse(List<?> list)` |
+| Shuffle the elements in a list | `void Collections.shuffle(List<?> list)` |
+| Shuffle the elements in a list | `void Collections.shuffle(List<?> list, Random random)` |
+| Sort the elements in a list (natural ordering) | `<E extends Comparable<? super E>> void Collections.sort(List<E> list)` |
+| Sort the elements in a list (by comparator) | `<E> void Collections.sort(List<E> list, Comparator<? super E> comparator)` |
+
+
 ### ArrayList
 The [ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html) implementation is by far the most commonly used and is backed by an array. As elements are added, a new larger array is allocated as necessary and the contents copied.
 * **`Efficient`**: Calling `add()` or `remove()` from the **end** of the list. Calling `get()` and `set()` by <b>index</b>.
