@@ -1,3 +1,3 @@
 Welcome to the Java Reference. This guide is intended as a quick reference for many important aspects of the Java language and popular libraries.
 
-1. [Collections](https://github.com/robindrew/robindrew-java-reference/wiki/Collections)
+* [Collections](https://github.com/robindrew/robindrew-java-reference/wiki/Collections)
