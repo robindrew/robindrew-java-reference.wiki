@@ -134,4 +134,14 @@ A [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/M
 The [HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) implementation is the most commonly used.
 
 * **`Sorting`**: Elements are **not sorted**
+```java
+Map<String, Integer> map = new HashMap<>();
+map.put("One", 1);
+map.put("Two", 2);
+map.put("Three", 3);
 
+Assertions.assertEquals(1, map.get("One"));
+Assertions.assertEquals(2, map.get("Two"));
+Assertions.assertEquals(3, map.get("Three"));
+
+```
