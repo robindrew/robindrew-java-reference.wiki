@@ -43,6 +43,10 @@ The [CopyOnWriteArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/ja
 
 # Set
 A [Set](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html) is a collection of _unique_ objects of the same type. Attempts to add a duplicate element will fail (without an error).
+* **`Elements`**: Are unique
+* **`Elements`**: Should be immutable
+* **`Elements`**: Must implement hashCode() and equals() correctly
+* **`Elements`**: Some sets require the elements are [Comparable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html) (for sorting)
 
 ### HashSet
 The [HashSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html) implementation is backed by a [HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) internally.
@@ -121,9 +125,10 @@ The [CopyOnWriteArraySet](https://docs.oracle.com/en/java/javase/21/docs/api/jav
 
 # Map
 A [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html) is a collection that maps keys to values. The keys in the map have a number of constraints:
-* **`Keys`**: Must be unique
-* **`Keys`**: Must be immutable
+* **`Keys`**: Are unique
+* **`Keys`**: Should be immutable
 * **`Keys`**: Must implement hashCode() and equals() correctly
+* **`Keys`**: Some maps require the keys are [Comparable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html) (for sorting)
 
 ### HashMap
 The [HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) implementation is the most commonly used.
