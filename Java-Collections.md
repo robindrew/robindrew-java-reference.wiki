@@ -37,6 +37,7 @@ The [LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/ja
 
 ### CopyOnWriteArrayList
 The [CopyOnWriteArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html) implementation is a **thread-safe** list. Copy-on-write data structures are optimal for use in multi-threaded environments where data is read very frequently, and only updated occasionally.
+* **`Thread-Safe`**
 * **`Efficient`**: Read operations are very efficient. They are lock-free, supporting any number of simultanious threads, and provide the same characteristics as [ArrayList](#arraylist).
 * **`Inefficient`**: Write operations are very expensive. They are synchronized and involve cloning the underlying array. They should be called sparingly and bulk write operations should be preferred.
 
@@ -106,10 +107,10 @@ Assertions.assertTrue("[1,2,3]", set.toString());
 ```
 
 ### CopyOnWriteArraySet
-The [CopyOnWriteArraySet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArraySet.html) implementation is a **thread-safe** set. Copy-on-write data structures are optimal for use in multi-threaded environments where data is read very frequently, and only updated occasionally.
+The [CopyOnWriteArraySet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArraySet.html) implementation is a **thread-safe** set. It is backed by a [CopyOnWriteArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html) internally. Copy-on-write data structures are optimal for use in multi-threaded environments where data is read very frequently, and only updated occasionally.
+* **`Thread-Safe`**
 * **`Sorting`**: Elements are sorted by **Insertion Order**
-
-* **`Efficient`**: Read operations are very efficient. They are lock-free, supporting any number of simultanious threads, and provide the same characteristics as [ArrayList](#arraylist).
-* **`Inefficient`**: Write operations are very expensive. They are synchronized and involve cloning the underlying array. They should be called sparingly and bulk write operations should be preferred.
+* **`Efficient`**: Read operations are very efficient if the set remains small. They are lock-free, supporting any number of simultanious threads, and provide the same characteristics as [ArrayList](#arraylist).
+* **`Inefficient`**: Write operations are very expensive. They are synchronized and involve cloning the underlying array. They should be called sparingly and bulk write operations should be preferred. Large set size is also an issue as the implementation is backed by an array not a map.
 
 # Map
