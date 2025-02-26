@@ -2,6 +2,7 @@ There are three major [Collection](https://docs.oracle.com/en/java/javase/21/doc
 * [List](#list)
 * [Set](#set)
 * [Map](#map)
+* [Multimap](#multimap)
 
 # List
 A [List](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html) is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
@@ -167,3 +168,45 @@ The [ConcurrentSkipListMap](https://docs.oracle.com/en/java/javase/21/docs/api/j
 
 * **`Thread-Safe`**
 * **`Sorting`**: Entries are sorted by **Natural Order** or the **Comparator** provided in the constructor
+
+# Multimap
+The [Multimap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/Multimap.html) is a useful map available in the popular [Google Guava](https://github.com/google/guava) Core Java library. A MultiMap is a collection that maps keys to _a collection of values_.
+
+### ListMultimap
+The [ListMultimap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/ListMultimap.html) implementation stores the values in the map as a list. There are a few implementations:
+* [ArrayListMultiMap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/ArrayListMultimap.html)
+* [LinkedListMultiMap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/LinkedListMultiMap.html)
+* [ImmutableListMultimap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/ImmutableListMultimap.html)
+
+```java
+ListMultimap<String, Integer> map = ArrayListMultimap.create();
+map.put("Numbers", 1);
+map.put("Numbers", 2);
+map.put("Numbers", 3);
+
+// The get() method returns a list, not a single value
+Assertions.assertEquals(List.of(1, 2, 3), map.get("Numbers"));
+```
+
+### SetMultimap
+The [SetMultimap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/SetMultimap.html) implementation stores the values in the map as a list. There are a few implementations:
+* [HashMultiMap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/HashMultimap.html)
+* [LinkedHashMultiMap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/LinkedHashMultiMap.html)
+* [ImmutableSetMultimap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/ImmutableSetMultimap.html)
+* [TreeMultimap](https://guava.dev/releases/33.4.0-jre/api/docs/com/google/common/collect/TreeMultimap.html)
+
+```java
+SetMultimap<String, Integer> map = HashMultimap.create();
+map.put("Numbers", 1);
+map.put("Numbers", 2);
+map.put("Numbers", 2);
+map.put("Numbers", 3);
+map.put("Numbers", 3);
+map.put("Numbers", 3);
+
+// The get() method returns a set, so no duplicate values
+Assertions.assertEquals(Set.of(1, 2, 3), map.get("Numbers"));
+```
+
+
+
