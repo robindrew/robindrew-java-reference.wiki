@@ -1,7 +1,7 @@
 There are three major collection types in Java:
 * [List](#list)
-* Set
-* Map
+* [Set](#set)
+* [Map](#map)
 
 # List
 A list is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
