@@ -120,3 +120,13 @@ The [CopyOnWriteArraySet](https://docs.oracle.com/en/java/javase/21/docs/api/jav
 * **`Inefficient`**: Write operations are very expensive. They are synchronized and involve cloning the underlying array. They should be called sparingly and bulk write operations should be preferred. Large set size is also an issue as the implementation is backed by an array not a map.
 
 # Map
+A [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html) is a collection that maps keys to values. The keys in the map have a number of constraints:
+* **`Keys`**: Must be unique
+* **`Keys`**: Must be immutable
+* **`Keys`**: Must implement hashCode() and equals() correctly
+
+### HashMap
+The [HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) implementation is the most commonly used.
+
+* **`Sorting`**: Elements are **not sorted**
+
