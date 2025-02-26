@@ -106,6 +106,11 @@ Assertions.assertTrue("[1,2,3]", set.toString());
 
 ```
 
+### ConcurrentSkipListSet
+The [ConcurrentSkipListSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentSkipListSet.html) implementation is a **thread-safe** sorted set. It is backed by a [ConcurrentSkipListMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentSkipListMap.html) internally.
+
+* **`Sorting`**: Elements are sorted by **Natural Order** or the **Comparator** provided in the constructor
+
 ### CopyOnWriteArraySet
 The [CopyOnWriteArraySet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArraySet.html) implementation is a **thread-safe** set. It is backed by a [CopyOnWriteArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html) internally. Copy-on-write data structures are optimal for use in multi-threaded environments where data is read very frequently, and only updated occasionally.
 * **`Thread-Safe`**
