@@ -7,9 +7,28 @@ There are three major collection types in Java:
 A list is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
 
 ### ArrayList
-The ArrayList implementation is by far the most commonly used and is backed by an array. As elements are added, a new array is allocated and the contents copied.
-* **Efficient**: add() or remove() from the **end** of the list. Calling get() and set() by index.
-* <code style="color:blue">**Inefficient**</code>: Adding to or removing from arbitrary positions in the list, particularly near the head are expensive operations. Ideally always add and remove from the end of the list.
+The ArrayList implementation is by far the most commonly used and is backed by an array. As elements are added, a new larger array is allocated as necessary and the contents copied.
+* **`Efficient`**: add() or remove() from the **end** of the list. Calling get() and set() by index.
+* **`Inefficient`**: Adding to or removing from arbitrary positions in the list, particularly near the head are expensive operations. Ideally always add and remove from the end of the list.
+
+```java
+List<String> list = new ArrayList<>();
+list.add("first");
+list.add("second");
+list.add("third");
+
+// Calls to get() and set() by index is very fast regardless of list size - O(1)
+String third = list.get(2);
+list.set(0, "Zero");
+
+// Calls to add() and remove() from the end of the list is very fast - O(1)
+list.add("fourth");
+list.remove(list.size()-1);
+
+// Calls to add() and remove() from the beginning of the list is very slow - O(N)
+list.add(0, "Number");
+list.remove(0);
+```
 
 ### LinkedList
 The LinkedList implementation is backed by a linked list of objects. It is notable that it is efficient to add or remove elements from the beginning or end, or during iteration unlike the ArrayList.
