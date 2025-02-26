@@ -155,3 +155,9 @@ The [LinkedHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base
 The [TreeMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html) implementation is map with entries sorted by key. It is an implementation of a [red-black](https://en.wikipedia.org/wiki/Red%E2%80%93black_tree) binary search tree.
 
 * **`Sorting`**: Entries are sorted by **Natural Order** or the **Comparator** provided in the constructor
+
+### ConcurrentSkipListMap
+The [ConcurrentSkipListMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentSkipListMap.html) implementation is **thread-safe** map with entries sorted by key. It is a concurrent implementation of [skip-lists](https://en.wikipedia.org/wiki/Skip_list).
+
+* **`Thread-Safe`**
+* **`Sorting`**: Entries are sorted by **Natural Order** or the **Comparator** provided in the constructor
