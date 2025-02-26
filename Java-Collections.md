@@ -109,6 +109,7 @@ Assertions.assertTrue("[1,2,3]", set.toString());
 ### ConcurrentSkipListSet
 The [ConcurrentSkipListSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentSkipListSet.html) implementation is a **thread-safe** sorted set. It is backed by a [ConcurrentSkipListMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentSkipListMap.html) internally.
 
+* **`Thread-Safe`**
 * **`Sorting`**: Elements are sorted by **Natural Order** or the **Comparator** provided in the constructor
 
 ### CopyOnWriteArraySet
