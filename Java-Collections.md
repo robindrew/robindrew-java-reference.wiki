@@ -1,5 +1,5 @@
 There are three major collection types in Java:
-* List
+* [List](#list)
 * Set
 * Map
 
