@@ -1,4 +1,4 @@
-There are three major collection types in Java:
+There are three major [Collection](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html) types in Java:
 * [List](#list)
 * [Set](#set)
 * [Map](#map)
@@ -8,7 +8,7 @@ A list is essentially an object representation of a primitive array. There are v
 
 ### ArrayList
 The ArrayList implementation is by far the most commonly used and is backed by an array. As elements are added, a new larger array is allocated as necessary and the contents copied.
-* **`Efficient`**: add() or remove() from the **end** of the list. Calling get() and set() by index.
+* **`Efficient`**: Calling `add()` or `remove()` from the **end** of the list. Calling `get()` and `set()` by <b>index</b>.
 * **`Inefficient`**: Adding to or removing from arbitrary positions in the list, particularly near the head are expensive operations. Ideally always add and remove from the end of the list.
 
 ```java
@@ -32,9 +32,10 @@ list.remove(0);
 
 ### LinkedList
 The LinkedList implementation is backed by a linked list of objects.
-* **`Efficient`**: add() or remove() from the **beginning** or **end** of the list. Also adding or removing during iteration.
-* **`Inefficient`**: Index based operations like get(int index) and set(int index) are generally expensive operations.
+* **`Efficient`**: Calling `add()` or `remove()` from the **beginning** or **end** of the list. Also adding or removing during iteration.
+* **`Inefficient`**: Index based operations like `get()` and `set()` are generally expensive operations.
 
 # Set
+A list is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
 
 # Map
