@@ -31,8 +31,9 @@ list.remove(0);
 ```
 
 ### LinkedList
-The LinkedList implementation is backed by a linked list of objects. It is notable that it is efficient to add or remove elements from the beginning or end, or during iteration unlike the ArrayList.
-* Warning: Index based operations like get(int index) and set(int index) are generally expensive operations.
+The LinkedList implementation is backed by a linked list of objects.
+* **`Efficient`**: add() or remove() from the **beginning** or **end** of the list. Also adding or removing during iteration.
+* **`Inefficient`**: Index based operations like get(int index) and set(int index) are generally expensive operations.
 
 # Set
 
