@@ -15,7 +15,7 @@ A [List](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/
 | An empty immutable list | `<E> List<E> Collections.emptyList()` |
 | An empty immutable list | `<E> List<E> List.of()` |
 | An immutable list (from array) | `<E> List<E> List.of(E... elements)` |
-| An immutable list (from collection) | `<E> List<E> List.of(Collection<? extends E> elements)` |
+| An immutable list (from collection) | `<E> List<E> List.copyOf(Collection<? extends E> elements)` |
 | An unmodifiable view of a list | `<E> List<E> Collections.unmodifiableList(List<? extends E> list)` |
 | A thread-safe view of a list | `<E> List<E> Collections.synchronizedList(List<? extends E> list)` |
 | Replace all elements in a list with a single element | `<E> void Collections.fill(List<? super E> list, T replacement)` |
@@ -70,7 +70,7 @@ A [Set](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/S
 * **`Elements`**: Must implement hashCode() and equals() correctly
 * **`Elements`**: Some sets require the elements are [Comparable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html) (for sorting)
 
-Core java provides a number of useful ways build and operate on lists.
+### Common Operations
 
 | Description | Code |
 | -------- | ------- |
@@ -78,7 +78,7 @@ Core java provides a number of useful ways build and operate on lists.
 | An empty immutable set | `<E> Set<E> Collections.emptySet()` |
 | An empty immutable set | `<E> Set<E> Set.of()` |
 | An immutable set (from array) | `<E> Set<E> Set.of(E... elements)` |
-| An immutable set (from collection) | `<E> Set<E> Set.of(Collection<? extends E> elements)` |
+| An immutable set (from collection) | `<E> Set<E> Set.copyOf(Collection<? extends E> elements)` |
 | An unmodifiable view of a set | `<E> List<E> Collections.unmodifiableSet(List<? extends E> list)` |
 | A thread-safe view of a set | `<E> List<E> Collections.synchronizedSet(List<? extends E> list)` |
 
@@ -166,6 +166,20 @@ A [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/M
 * **`Keys`**: Must implement hashCode() and equals() correctly
 * **`Keys`**: Some maps require the keys are [Comparable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html) (for sorting)
 
+### Common Operations
+
+| Description | Code |
+| -------- | ------- |
+| An empty immutable map | `Collections.EMPTY_MAP` |
+| An empty immutable map | `<K,V> Map<K,V> Collections.emptyMap()` |
+| An empty immutable map | `<K,V> Map<K,V> Map.of()` |
+| An immutable map (from elements) | `<K,V> Map<K,V> Map.of(K k1, V v1)` |
+| An immutable map (from elements) | `<K,V> Map<K,V> Map.of(K k1, V v1, K k2, V v2)` |
+| An immutable map (from collection) | `<K,V> Map<K,V> Map.copyOf(Map<? extends K, ? extends V> map)` |
+| An unmodifiable view of a map | `<K,V> Map<K,V> Collections.unmodifiableMap(Map<? extends K, ? extends V> map)` |
+| A thread-safe view of a map | `<K,V> Map<K,V> Collections.synchronizedMap(Map<? extends K, ? extends V> map)` |
+
+***
 ### HashMap
 The [HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) implementation is the most commonly used.
 
