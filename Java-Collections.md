@@ -39,12 +39,66 @@ The [LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/ja
 A [Set](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html) is a collection of _unique_ objects of the same type. Attempts to add a duplicate element will fail (without an error).
 
 ### HashSet
-The [HashSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html) implementation is backed by a [HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) internally. It important to note that elements are not ordered in any way.
+The [HashSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html) implementation is backed by a [HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) internally.
+
+* **`Sorting`**: Elements are **not sorted**
+
+```java
+Set<Integer> set = new HashSet<>();
+set.add(1);
+set.add(2);
+set.add(3);
+
+// These assertions are correct, you can not add the same element twice
+Assertions.assertFalse(set.add(1));
+Assertions.assertFalse(set.add(2));
+Assertions.assertFalse(set.add(3));
+
+// Careful - if you call set.toString() it is NOT guaranteed to be "[1,2,3]" (but it might be)
+Assertions.assertTrue("[1,2,3]", set.toString());
+```
 
 ### LinkedHashSet
-The [LinkedHashSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashSet.html) implementation is backed by a [LinkedHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html) internally. It important to note that elements are not ordered in any way.
+The [LinkedHashSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashSet.html) implementation is backed by a [LinkedHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html) internally.
 
+* **`Sorting`**: Elements are sorted by **Insertion Order**
 
+```java
+Set<Integer> set = new LinkedHashSet<>();
+set.add(1);
+set.add(2);
+set.add(3);
+
+// These assertions are correct - you can not add the same element twice
+Assertions.assertFalse(set.add(1));
+Assertions.assertFalse(set.add(2));
+Assertions.assertFalse(set.add(3));
+
+// This assertion is correct - the set is sorted by insertion order
+Assertions.assertTrue("[1,2,3]", set.toString());
+
+```
+
+### TreeSet
+The [TreeSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeSet.html) implementation is backed by a [TreeMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html) internally.
+
+* **`Sorting`**: Elements are sorted by **Natural Order** or the **Comparator** provided in the constructor
+```java
+
+Set<Integer> set = new TreeSet<>();
+set.add(3);
+set.add(2);
+set.add(1);
+
+// These assertions are correct - you can not add the same element twice
+Assertions.assertFalse(set.add(1));
+Assertions.assertFalse(set.add(2));
+Assertions.assertFalse(set.add(3));
+
+// This assertion is correct - the set is sorted by natural ordering (for numbers, smallest to largest)
+Assertions.assertTrue("[1,2,3]", set.toString());
+
+```
 
 
 # Map
