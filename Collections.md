@@ -7,7 +7,7 @@ There are three major [Collection](https://docs.oracle.com/en/java/javase/21/doc
 # List
 A [List](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html) is essentially an object representation of a primitive array. There are various implementations, but they are generally a lot more useful than using primitive arrays directly. The most obvious feature is that most list implementations can grow (or shrink) in size, but this is just the begininning.
 
-Core java provides a number of useful ways build and operate on lists.
+### Common Operations
 
 | Description | Code |
 | -------- | ------- |
