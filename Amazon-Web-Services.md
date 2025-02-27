@@ -33,7 +33,7 @@ client.deleteObject(DeleteObjectRequest.builder().bucket(name).key(key).build())
 ```
 
 ### Store Data
-Storing data requires converting the data to a [RequestBody](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/sync/RequestBody.html) object.
+The operation to store data `putObject()` requires converting the data to a [RequestBody](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/sync/RequestBody.html) object.
 
 ```java
 // There are a number of static utility methods to create a request body
@@ -47,17 +47,17 @@ RequestBody.fromFile(Path path);
 ```
 
 ### Retrieve Data
-Once you have a response you can convert it in a number of ways, most commonly using:
+When calling `getObject()` you can a couple of options of the response format:
 * [ResponseInputStream](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/ResponseInputStream.html)
 * [ResponseBytes](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/ResponseBytes.html)
 
 ```java
-// You can get the object as a standard input stream to read from
+// You can stream the response bytes back (streaming is always useful if the data is large)
 try (ResponseInputStream<GetObjectResponse> response = client.getObject(request)) {
    ... handle response ...
 }
 
-// Alternatively you can read the bytes and the convert ...
+// Alternatively you can read the response as bytes in to memory and the convert ...
 ResponseBytes<GetObjectResponse> response = client.getObjectAsBytes(request);
 response.asByteArray();
 response.asUtf8String();
