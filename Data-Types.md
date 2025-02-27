@@ -96,7 +96,7 @@ Object Rules:
 Field Rules:
 
 * Each primitive field occupies the size of the primitive value it contains (1, 2, 4 or 8 bytes).
-* Each object field occupies 4 bytes (if it is not null, the value should be calculated as a separate object).
+* Each object field occupies 4 bytes (if the field value is not null, it should be calculated as a separate object).
 
 Array Rules:
 
