@@ -27,7 +27,21 @@ An array is a special type of object. It is a container for fixed number of elem
 * An array can have up to 255 dimensions (although more than a single dimension is uncommon!)
 
 ### Common Operations
+_Note that for streams, only int, long and double primitives are supported_
 
+| Description | Code |
+| -------- | ------- |
+| Computes a hashcode for an array | `int Arrays.hashCode(*array)` |
+| Computes equality of two arrays | `boolean Arrays.equals(*array1, *array2)` |
+| Returns a string representation of an array | `String Arrays.toString(*array)` |
+| Compares two arrays  | `int Arrays.compare(*array1, *array2)` |
+| Sort an array | `void Arrays.parallelSort(*array)` |
+| Returns a stream over an Object array | `<E> Stream<E> Arrays.stream(E[] array)` |
+| Returns a stream over an int array | `IntStream Arrays.stream(int[] array)` |
+| Returns a stream over an long array | `LongStream Arrays.stream(long[] array)` |
+| Returns a stream over an double array | `DoubleStream Arrays.stream(double[] array)` |
+
+\*array = any type of array, primitive or Object.
 
 ## Objects
 An object is a data structure with a fixed set of fields.
