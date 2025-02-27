@@ -5,7 +5,7 @@ In Java, data types can be divided in to three categories:
 * Objects
 
 ## Primitives
-There are eight primitives in total.
+There are eight primitive data types in Java.
 
 | Primitive | Size | Description |
 | ------- | ------- | ------- |
