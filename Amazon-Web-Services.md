@@ -1,5 +1,26 @@
 You can interact with AWS using their Java API. It covers most operations you might want to execute on AWS.
 
+### Setting up the Environment
+You must provide the application with the AWS credentials and region to execute code against AWS. You can set these up as environment variables or provide them as system properties.
+
+| Description | Environment Variable | System Property |
+| ---- | ---- | ---- |
+| Access Key | AWS_DEFAULT_REGION  | aws.accessKeyId |
+| Secret Key | AWS_SECRET_ACCESS_KEY | aws.secretAccessKey |
+| Session Token | AWS_SESSION_TOKEN | aws.sessionToken |
+| Region | AWS_DEFAULT_REGION or AWS_REGION | aws.region | 
+
+### Regions
+When interacting with services, you will typically only be doing so in a single region. For example to connect to:
+* London use `eu-west-2`
+* New York use `us-east-1`
+* San Francisco use `us-west-1`
+
+For more information on regions and availability zones:
+* [List of AWS Regions](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html)
+
+
+
 # S3
 The Simple Storage Service is a database. It is a fully elactic (scalable) object store. 
 
