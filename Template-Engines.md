@@ -19,7 +19,7 @@ engine.setProperty("file.resource.loader.cache", false);
 engine.init();
 ```
 
-Once the engine is ready, we need to be able to load templates and apply data to them.
+Once the engine is ready, we can write code to load templates and apply data to them.
 ```java
 // Load the template by its path
 Template template = engine.getTemplate("velocity/Test.template", "UTF-8");
