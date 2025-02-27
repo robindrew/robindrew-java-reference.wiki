@@ -44,12 +44,13 @@ _Note that for streams, only int, long and double primitives are supported_
 \*array = any type of array, primitive or Object.
 
 ## Objects
-An object is a data structure with a fixed set of fields.
-* Each field can be of any type, but cannot be changed
-* An object can extend a single (super) class, and inherits all fields from super classes recursively
-* The object definition can be found in its [Class](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html).
+An object is a data structure with a fixed set of fields. The object definition can be found in its [Class](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html). There are three types of Object:
 
-
+| Type | Description |
+| -------- | ------- |
+| [Object](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/lang/Object.html) | General purpose super type of all Objects |
+| [Enum](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/lang/Enum.html) | Special subtype of object to represent immutable enumerations |
+| [Record](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/lang/Record.html) | Special subtype of object to represent immutable records |
 
 ## Object Size Calculation
 How can you calculate the size of a Java object?
