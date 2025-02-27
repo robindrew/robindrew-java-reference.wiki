@@ -26,7 +26,7 @@ For more information on regions and availability zones:
 The Simple Storage Service is a database. It is a fully elactic (scalable) object store. 
 
 ### Buckets
-Objects are stored in buckets. A bucket is a **mapping** from String keys to Object values.
+Objects are stored in buckets. A bucket is a **mapping** from keys (String) to data (bytes).
 
 ```java
 // Create a simple client
@@ -55,7 +55,7 @@ client.deleteObject(DeleteObjectRequest.builder().bucket(name).key(key).build())
 ```
 
 ### Store Data
-The operation to store data `putObject()` requires converting the data to a [RequestBody](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/sync/RequestBody.html) object.
+The operation to store data `putObject()` first requires converting the data to a [RequestBody](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/sync/RequestBody.html) object.
 
 ```java
 // There are a number of static utility methods to create a request body
