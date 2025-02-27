@@ -1,7 +1,6 @@
 A template engine allows a developer to apply dynamic data to text templates to generate documents like HTML.
 
 # Apache Velocity
-
 The first step to using Velocity is to configure the template engine.
 ```java
 // Create the templating engine
