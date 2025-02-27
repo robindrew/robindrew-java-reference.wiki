@@ -5,6 +5,6 @@ Welcome to the Java Reference. This guide is intended as a quick reference for m
 * [Collections](https://github.com/robindrew/robindrew-java-reference/wiki/Collections)
 * [Data Types](https://github.com/robindrew/robindrew-java-reference/wiki/Data-Types)
 
-### Popular Library Reference
+### Library Reference
 
 * [Amazon Web Services](https://github.com/robindrew/robindrew-java-reference/wiki/Amazon-Web-Services)
