@@ -20,6 +20,7 @@ For more information on regions and availability zones:
 * [List of AWS Regions](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html)
 
 
+***
 
 # S3
 The Simple Storage Service is a database. It is a fully elactic (scalable) object store. 
