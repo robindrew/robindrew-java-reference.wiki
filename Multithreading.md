@@ -13,6 +13,80 @@ Thread thread = new Thread(codeToRun);
 thread.start();
 ```
 
+## Locking
+To prevent two threads from executing the same piece of code, we using locking or _synchronization_.
+
+### Synchronized
+For simple situations we can use the synchronized keyword on a method or within a method.
+```java
+
+private volatile int counter;
+
+// This method is implicitly synchronized on 'this'
+public synchronized void increment() {
+   counter++;
+}
+
+// Or we can explicitly synchronize on 'this'
+public void increment() {
+   synchronized(this) {
+      counter++;
+   }
+}
+```
+
+Unfortunately synchronization like this is quite simple and restrictive and can result in poor performance.
+
+### ReentrantLock
+Instead we can uses lock objects which provide much greater flexibility.
+
+```java
+private final Lock lock = new ReentrantLock();
+
+public void increment() {
+   lock.lock();
+   try {
+      counter++;
+   } finally {
+      lock.unlock();
+   }
+}
+
+```
+Although this is much more verbose, it is very flexible in usage as the lock does not need to be locked and unlocked in the same method
+
+### ReentrantReadWriteLock
+The greatest flexibility is afforded by the [ReentrantReadWriteLock](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html). It provides two locks, a read lock that allows thread-safe simultanious access for any number of threads, and an associated write lock which allows only single-threaded access.
+
+```java
+private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
+
+private int counter = 0;
+
+// Any number of threads can access this simultaniously (unless the write lock is active)
+public int get() {
+   lock.readLock().lock();
+   try {
+      return counter;
+   } finally {
+      lock.readLock().unlock();
+   }
+}
+
+// Only a single thread can access this method (and it blocks all write lock access until complete)
+public void increment() {
+   lock.writeLock().lock();
+   try {
+      counter++;
+   } finally {
+      lock.writeLock().unlock();
+   }
+}
+
+```
+
+
+
 ## ExecutorService
 The [ExecutorService](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/ExecutorService.html) is a useful way to create a pool of one or more threads to execute code in parallel.
 
@@ -40,7 +114,7 @@ pool.awaitTermination(30, SECONDS);
 | An unbounded thread pool that creates a virtual thread per task | `Executors.newVirtualThreadPerTaskExecutor()` |
 
 ## Atomic Variables
-Use of synchronization and locks when threads interact with shared data is _expensive_. There is however a lock-free mechanism to update shared data that provides thread-safe atomic operations.
+Use of locking when threads interact with shared data is _expensive_. There is however a lock-free mechanism to update shared data that provides thread-safe atomic operations.
 
 The [Atomic Operations](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/package-summary.html) package contains a number of variables that are lock-free, including:
 
