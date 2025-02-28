@@ -38,3 +38,17 @@ pool.awaitTermination(30, SECONDS);
 | An unbounded thread pool that grows as tasks are added | `Executors.newCachedThreadPool()` |
 | An unbounded thread pool that can schedule tasks | `Executors.newScheduledThreadPool(int corePoolSize)` |
 | An unbounded thread pool that creates a virtual thread per task | `Executors.newVirtualThreadPerTaskExecutor()` |
+
+## Atomic Variables
+Use of synchronization and locks when threads interact with shared data is _expensive_. There is however a lock-free mechanism to update shared data that provides thread-safe atomic operations.
+
+The [Atomic Operations](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/package-summary.html) package contains a number of variables that are lock-free, including:
+
+| Description | Code |
+| --- | --- |
+| A primtive int | [AtomicInteger](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) |
+| A primitive long | [AtomicLong](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html) |
+| A primitive boolean | [AtomicBoolean](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html) |
+| An Object reference | [AtomicReference](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html) | A primitive int array | [AtomicIntegerArray](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerArray.html) |
+| A primitive long array | [AtomicLongArray](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/AtomicLongArray.html) |
+| An Object reference array | [AtomicReferenceArray](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/atomic/AtomicReferenceArray.html)|
