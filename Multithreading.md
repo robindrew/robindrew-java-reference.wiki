@@ -142,6 +142,8 @@ pool.shutdown();
 pool.awaitTermination(30, SECONDS);
 ```
 
+The [Executors](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/Executors.html) utility provides a number of static factory methods to create executor services, including:
+
 | Description | Code |
 | --- | --- |
 | A fixed-size thread pool | `Executors.newFixedThreadPool(int threads)` |
