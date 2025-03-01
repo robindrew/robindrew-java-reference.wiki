@@ -2,8 +2,9 @@ Welcome to the Java Reference. This guide is intended as a quick reference for m
 
 ### Core Java Reference
 
-* [Collections](https://github.com/robindrew/robindrew-java-reference/wiki/Collections)
 * [Data Types](https://github.com/robindrew/robindrew-java-reference/wiki/Data-Types)
+* [Collections](https://github.com/robindrew/robindrew-java-reference/wiki/Collections)
+* [Multithreading](https://github.com/robindrew/robindrew-java-reference/wiki/Multithreading)
 
 ### Library Reference
 
