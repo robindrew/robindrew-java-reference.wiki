@@ -20,21 +20,41 @@ To prevent two threads from executing the same piece of code, we using locking o
 For simple situations we can use the synchronized keyword on a method or within a method.
 ```java
 
-private volatile int counter;
+private final Object monitor = new Object();
+private int counter = 0;
 
-// This method is implicitly synchronized on 'this'
-public synchronized void increment() {
-   counter++;
-}
-
-// Or we can explicitly synchronize on 'this'
+// Only a single thread can execute with a synchronized block (for a given monitor)
 public void increment() {
-   synchronized(this) {
+   synchronized(monitor) {
       counter++;
    }
 }
 ```
 
+We can suspend a thread within a synchronized block if it needs to wait for another thread to perform an operation before it can continue by using the wait/notify mechanism.
+
+```java
+private final Object monitor = new Object();
+
+// Wait
+synchronized(monitor) {
+   while(true) {
+      // Suspend thread (until notify called by another thread)
+      monitor.wait();
+      // When notify is called however, we must still check whether or not we must continue to wait (hence the loop)
+   }
+}
+
+// Notify
+synchronized(monitor) {
+   // Perform an operation then notify a single waiting thread
+   monitor.notify();
+
+   // Alternative perform an operation then notify all waiting threads!
+   monitor.notifyAll();
+}
+
+```
 Unfortunately synchronization like this is quite simple and restrictive and can result in poor performance.
 
 ### ReentrantLock
@@ -42,6 +62,7 @@ Instead we can uses lock objects which provide much greater flexibility.
 
 ```java
 private final Lock lock = new ReentrantLock();
+private int counter = 0;
 
 public void increment() {
    lock.lock();
@@ -60,7 +81,6 @@ The greatest flexibility is afforded by the [ReentrantReadWriteLock](https://doc
 
 ```java
 private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
-
 private int counter = 0;
 
 // Any number of threads can access this simultaniously (unless the write lock is active)
@@ -85,7 +105,24 @@ public void increment() {
 
 ```
 
+### Conditions
+The equivalent of wait/notify for locks is called a [Condition](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/locks/Condition.html). You can create more than one for each lock and they provide the same operations.
 
+| Operation | Code |
+| --- | --- |
+| Wait | `condition.await()` |
+| Notify | `condition.signal()` |
+| Notify All | `condition.signalAll()` |
+
+See the source code for [LinkedBlockingQueue](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/util/concurrent/LinkedBlockingQueue.html) for the classic example of using multiple conditions with a single lock.
+
+### Fairness
+In locking, fairness determines whether threads are queued in order as they attempt to aquire the lock. By default locks are **not** fair as it is more performant. A non-fair lock allows threads to attempt to aquire the lock as they arrive, which means that a thread could _steal_ the lock if it arrives just as the lock is released. Fair locking enforces ordering of threads, stealing is not possible.
+
+All synchronized blocks are use non-fair locking. Locks are non-fair in the default constructor, but an alternative constructor provides the option to enable fairness.
+
+### Reentrancy
+Reentrancy is simply the concept of allowing a lock to be aquired more than once by a thread that already holds it. A counter marks how many times the thread has aquired the same lock. Each call to release the lock decrements the counter, but it is only actually released when the counter reaches zero. All locks and the synchronized block are reentrant.
 
 ## ExecutorService
 The [ExecutorService](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/ExecutorService.html) is a useful way to create a pool of one or more threads to execute code in parallel.
