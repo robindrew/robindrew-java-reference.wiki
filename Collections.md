@@ -1,4 +1,4 @@
-There are three major [Collection](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html) types in Java:
+There are a number of major [Collection](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html) types in Java:
 * [List](#list)
 * [Set](#set)
 * [Queue](#queue)
