@@ -1,6 +1,7 @@
 There are three major [Collection](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html) types in Java:
 * [List](#list)
 * [Set](#set)
+* [Queue](#queue)
 * [Map](#map)
 * [Multimap](#multimap)
 
@@ -158,6 +159,13 @@ The [CopyOnWriteArraySet](https://docs.oracle.com/en/java/javase/21/docs/api/jav
 * **`Sorting`**: Elements are sorted by **Insertion Order**
 * **`Efficient`**: Read operations are very efficient if the set remains small. They are lock-free, supporting any number of simultanious threads, and provide the same characteristics as [ArrayList](#arraylist).
 * **`Inefficient`**: Write operations are very expensive. They are synchronized and involve cloning the underlying array. They should be called sparingly and bulk write operations should be preferred. Large set size is also an issue as the implementation is backed by an array not a map.
+
+# Queue
+A [Queue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) is a collection of _unique_ objects of the same type. Attempts to add a duplicate element will fail (without an error).
+* **`Elements`**: Are unique
+* **`Elements`**: Should be immutable
+* **`Elements`**: Must implement hashCode() and equals() correctly
+* **`Elements`**: Some sets require the elements are [Comparable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html) (for sorting)
 
 # Map
 A [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html) is a collection that maps keys to values. The keys in the map have a number of constraints:
