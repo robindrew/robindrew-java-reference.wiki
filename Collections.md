@@ -161,11 +161,14 @@ The [CopyOnWriteArraySet](https://docs.oracle.com/en/java/javase/21/docs/api/jav
 * **`Inefficient`**: Write operations are very expensive. They are synchronized and involve cloning the underlying array. They should be called sparingly and bulk write operations should be preferred. Large set size is also an issue as the implementation is backed by an array not a map.
 
 # Queue
-A [Queue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) is a collection of _unique_ objects of the same type. Attempts to add a duplicate element will fail (without an error).
-* **`Elements`**: Are unique
-* **`Elements`**: Should be immutable
-* **`Elements`**: Must implement hashCode() and equals() correctly
-* **`Elements`**: Some sets require the elements are [Comparable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html) (for sorting)
+A [Queue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) is a collection for storage of elements before processing. A [Deque](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/Deque.html) is a double-ended queue which supports insertion and removal from both ends.
+
+| Description | Code |
+| -------- | ------- |
+| [ConcurrentLinkedDeque](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/ConcurrentLinkedDeque.html) | An unbounded concurrent deque based on linked nodes |
+| [LinkedBlockingDeque](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/LinkedBlockingDeque.html) | An optionally-bounded blocking deque based on linked nodes |
+| [ArrayBlockingQueue](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html) | A bounded blocking queue backed by an array |
+| [LinkedBlockingQueue](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/concurrent/LinkedBlockingQueue.html) | An optionally-bounded blocking queue based on linked nodes |
 
 # Map
 A [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html) is a collection that maps keys to values. The keys in the map have a number of constraints:
