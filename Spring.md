@@ -50,13 +50,23 @@ The entire configuration can also be made optional, even if imported, using one 
 `@Bean` - A method annotated as a bean will have its return value automatically registered as a spring bean. Note that any parameters to the method will be injected by spring as if they were autowired, so need to be defined in a configuration.
 
 ## Properties
-When starting up an application, configuration properties are loaded from various sources (typically files).
-* `@Value` - this annotation can be applied to fields and parameters and parses the property value into the annotated type.
+When starting up an application, configuration properties are loaded from various sources (typically files). A simple way to load properties is to use the `@Value` to annotate fields and parameters.
+
+```java
+public class User {
+
+   @Value
+   private String name;
+
+   @Value
+   private Date dateOfBirth;
+}
+```
 
 ### ConfigurationProperties
-`@ConfigurationProperties` - A class annotated with this will be automatically instantiated and its fields populated directly as properties. To import the properties so they are created as a bean, the `@EnableConfigurationProperties` annotation must first be applied to a `@Configuration`.
+`@ConfigurationProperties` - A class annotated with this will be automatically instantiated and its fields populated directly as properties. This is the cleanest way to import properties and should be used in preference to `@Value`.
 
-This is the cleanest way to import properties and should be used in preference to `@Value`.
+To import the properties so they are created as a bean, the `@EnableConfigurationProperties` annotation must be applied to a `@Configuration`.
 
 ```java
 
