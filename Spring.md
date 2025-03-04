@@ -3,7 +3,7 @@ Spring is a very large topic, so we will only be covering the essentials and han
 
 ## SpringBootApplication
 `@SpringBootApplication` - A class annotated as an application should be defined as an entry point. The annotation includes:
-* `@EnableAutoConfiguration` - Enable the automatic configuration feature, a core part of Spring Boot.
+* `@EnableAutoConfiguration` - Enable the [auto-configuration](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html) feature, a core part of Spring Boot.
 * `@ComponentScan` - Automatically scan this package and sub packages for components.
 * `@Configuration` - This class is a configuration and will automatically load any beans defined.
 
