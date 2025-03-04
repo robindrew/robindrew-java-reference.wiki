@@ -49,3 +49,30 @@ The entire configuration can also be made optional, even if imported, using one 
 ### Beans
 `@Bean` - A method annotated as a bean will have its return value automatically registered as a spring bean. Note that any parameters to the method will be injected by spring as if they were autowired, so need to be defined in a configuration.
 
+## Properties
+When starting up an application, configuration properties are loaded from various sources (typically files).
+* `@Value` - this annotation can be applied to fields and parameters and parses the property value into the annotated type.
+
+### ConfigurationProperties
+`@ConfigurationProperties` - A class annotated with this will be automatically instantiated and its fields populated directly as properties. To import the properties so they are created as a bean, the `@EnableConfigurationProperties` annotation must first be applied to a `@Configuration`.
+
+This is the cleanest way to import properties and should be used in preference to `@Value`.
+
+```java
+
+// Read the properties 'app.update.frequency.amount' and 'app.update.frequency.unit'
+@ConfigurationProperties("app.update.frequency")
+public record UpdateFrequency(long amount, TimeUnit unit) {}
+
+// Enable the properties to make then available as a bean
+@Configuration
+@EnableConfigurationProperties(UpdateFrequency.class)
+public class UpdaterConfig {
+
+   @Bean
+   public Updater updater(UpdateFrequency frequency) {
+      ...
+   }
+}
+```
+
