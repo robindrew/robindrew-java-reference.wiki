@@ -34,11 +34,20 @@ There are a few special types of component:
 ### Controller
 `@RestController` - A class annotated as a controller is enabled for Spring MVC. 
 
-
+| Annotation | Description |
+| --- | --- |
+| @RequestMapping | Specify the base url and content type |
+| @GetMapping | Alias for an HTTP GET request. This is used to lookup data. It should not contain a body. |
+| @PostMapping | Alias for an HTTP POST request. This is used to create data. |
+| @PutMapping | Alias for an HTTP PUT request. This is used to update data. |
+| @DeleteMapping | Alias for an HTTP DELETE request. This is used to delete data. |
+| [@PathVariable](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/PathVariable.html) | A parameter that represents a variable in the HTTP request path. |
+| [@RequestParam](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/requestparam.html)| A parameter that represents a query parameter in the HTTP request. |
+| [@RequestBody](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/requestbody.html)| A parameter that represents the body of the HTTP request. |
 
 ```java
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/users", produces = MediaType.APPLICATION_JSON_VALUE)
 public class UserController {
 
     private List<User> users = new ArrayList<>();
