@@ -32,8 +32,54 @@ There are a few special types of component:
 * `@Service` - Marks the class as part of the service layer.
 
 ### Controller
-`@Controller` - A class annotated as a controller is enabled for Spring MVC.
+`@RestController` - A class annotated as a controller is enabled for Spring MVC. 
 
+
+
+```java
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+    private List<User> users = new ArrayList<>();
+
+    @GetMapping
+    public List<User> getAllUsers() {
+        return users;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<User> getUserById(@PathVariable int id) {
+        Optional<User> user = users.stream().filter(u -> u.getId() == id).findFirst();
+        return user.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public ResponseEntity<String> createUser(@RequestBody User user) {
+        users.add(user);
+        return ResponseEntity.ok("User created successfully");
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateUser(@PathVariable int id, @RequestBody User updatedUser) {
+        for (int i = 0; i < users.size(); i++) {
+            if (users.get(i).getId() == id) {
+                users.set(i, updatedUser);
+                return ResponseEntity.ok("User updated successfully");
+            }
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable int id) {
+        if (users.removeIf(user -> user.getId() == id)) {
+            return ResponseEntity.ok("User deleted successfully");
+        }
+        return ResponseEntity.notFound().build();
+    }
+}
+```
 
 ## Configurations
 `@Configuration` - A class annotated as a configuration is used to define configuration for an aspect of the application. Configurations can be imported by the spring application and by each other using the `@Import` annotation.
