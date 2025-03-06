@@ -61,7 +61,7 @@ A bean or even an entire configuration can be optionally loaded, by using a cond
 When starting up an application, configuration properties are loaded from various sources (typically files). A simple way to load properties is to use the `@Value` to annotate fields and parameters.
 
 ```java
-public class TaskManager {
+public class UpdateManager {
 
    @Value("${app.update.frequency.amount}")
    private long amount;
@@ -82,15 +82,17 @@ To import the properties so they are created as a bean, the `@EnableConfiguratio
 @ConfigurationProperties("app.update.frequency")
 public record UpdateFrequency(long amount, TimeUnit unit) {}
 
+
 // Enable the properties to make then available as a bean
 @Configuration
 @EnableConfigurationProperties(UpdateFrequency.class)
 public class UpdaterConfig {
 
    @Bean
-   public Updater updater(UpdateFrequency frequency) {
-      ...
+   public UpdateManager updater(UpdateFrequency frequency) {
+      return new UpdateManager(frequency.amount(), frequency.unit());
    }
 }
+
 ```
 
