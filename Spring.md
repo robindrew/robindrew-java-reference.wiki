@@ -38,16 +38,21 @@ There are a few special types of component:
 ## Configurations
 `@Configuration` - A class annotated as a configuration is used to define configuration for an aspect of the application. Configurations can be imported by the spring application and by each other using the `@Import` annotation.
 
-The entire configuration can also be made optional, even if imported, using one of the conditional annotations, for example:
+The entire configuration can also be made optional, even if imported, using a [conditional annotation](https://github.com/robindrew/robindrew-java-reference/wiki/Spring/#conditional-types):
+
+
+### Beans
+`@Bean` - A method annotated as a bean will have its return value automatically registered as a spring bean. Note that any parameters to the method will be injected by spring as if they were autowired, so need to be defined in a configuration.
+
+## Conditional Types
+A bean or even an entire configuration can be optionally loaded, by using a conditional annotation. For example:
+
 * `@ConditionalOnProperty` - if a property is set to a specific value
 * `@ConditionalOnExpression` - if a [spring expression](https://docs.spring.io/spring-framework/docs/4.1.4.RELEASE/spring-framework-reference/htmlsingle/#expressions) evaluates to true
 * `@ConditionalOnResource ` - if a resource exists
 * `@ConditionalOnBean` / `@ConditionalOnMissingBean` - if a bean has or has not been defined
 * `@ConditionalOnClass` / `@ConditionalOnMissingClass` - if a class is or is not on the classpath
 
-
-### Beans
-`@Bean` - A method annotated as a bean will have its return value automatically registered as a spring bean. Note that any parameters to the method will be injected by spring as if they were autowired, so need to be defined in a configuration.
 
 ## Properties
 When starting up an application, configuration properties are loaded from various sources (typically files). A simple way to load properties is to use the `@Value` to annotate fields and parameters.
