@@ -43,7 +43,10 @@ There are a few special types of component:
 | @DeleteMapping | Alias for an HTTP DELETE request. This is used to delete data. |
 | [@PathVariable](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/PathVariable.html) | A parameter that represents a variable in the HTTP request path. |
 | [@RequestParam](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/requestparam.html)| A parameter that represents a query parameter in the HTTP request. |
+| [@RequestHeader](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/requestheader.html)| A parameter that represents a header from the HTTP request.
+| [@CookieValue](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/cookievalue.html)| A parameter that represents a cookie from the HTTP request. |
 | [@RequestBody](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-methods/requestbody.html)| A parameter that represents the body of the HTTP request. |
+
 
 ```java
 @RestController
