@@ -38,7 +38,7 @@ There are a few special types of component:
 ## Configurations
 `@Configuration` - A class annotated as a configuration is used to define configuration for an aspect of the application. Configurations can be imported by the spring application and by each other using the `@Import` annotation.
 
-The entire configuration can also be made optional, even if imported, using a [conditional annotation](https://github.com/robindrew/robindrew-java-reference/wiki/Spring/#conditional-types):
+The entire configuration can also be made optional, even if imported, using a [conditional annotation](https://github.com/robindrew/robindrew-java-reference/wiki/Spring#conditional-types):
 
 
 ### Beans
