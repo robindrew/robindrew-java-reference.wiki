@@ -20,9 +20,6 @@ public class WebServerApp {
 }
 ```
 
-
-
-
 ## Components
 `@Component` - A class annotated as a component is automatically instantiated and registered as a bean if it is imported using `@ComponentScan`. Note that any parameters to the constructor selected will be injected by spring as if they were autowired, so need to be defined in a configuration.
 
@@ -32,7 +29,8 @@ There are a few special types of component:
 * `@Service` - Marks the class as part of the service layer.
 
 ### Controller
-`@RestController` - A class annotated as a controller is enabled for Spring MVC. 
+* `@Controller` - A class annotated as a controller is a component where each annotated method responds to HTTP requests.
+* `@RestController` - A class annotated as a controller is a combination of `@Controller` and `@RequestMapping`
 
 | Annotation | Description |
 | --- | --- |
