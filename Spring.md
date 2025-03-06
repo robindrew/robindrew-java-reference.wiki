@@ -61,13 +61,13 @@ A bean or even an entire configuration can be optionally loaded, by using a cond
 When starting up an application, configuration properties are loaded from various sources (typically files). A simple way to load properties is to use the `@Value` to annotate fields and parameters.
 
 ```java
-public class User {
+public class TaskManager {
 
-   @Value
-   private String name;
+   @Value("${app.update.frequency.amount}")
+   private long amount;
 
-   @Value
-   private Date dateOfBirth;
+   @Value("${app.update.frequency.unit}")
+   private TimeUnit unit;
 }
 ```
 
