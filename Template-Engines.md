@@ -36,3 +36,33 @@ Useful links:
 * [User Guide](https://velocity.apache.org/engine/2.0/user-guide.html)
 * [Developer Guide](https://velocity.apache.org/engine/2.0/developer-guide.html)
 * [Configuration Reference](https://velocity.apache.org/engine/2.0/configuration.html)
+
+
+# Apache Freemarker
+The first step to using Apache Freemarker is to build the template configuration.
+
+```java
+// Create the templating configuration
+Configuration config = new Configuration(Configuration.VERSION_2_3_34);
+
+// Loading templates from files ...
+File templateDir = ...
+config.setDirectoryForTemplateLoading(templateDir);
+
+// Which exception handler?
+// Safe for production
+config.setTemplateExceptionHandler(TemplateExceptionHandler.RETHROW_HANDLER);
+// Useful for development
+config.setTemplateExceptionHandler(TemplateExceptionHandler.HTML_DEBUG_HANDLER );
+
+// Other userful settings
+config.setDefaultEncoding("UTF-8");
+config.setLogTemplateExceptions(false);
+config.setWrapUncheckedExceptions(true);
+config.setFallbackOnNullLoopVariable(false);
+```
+
+Useful links:
+* [Programmers Guide](https://freemarker.apache.org/docs/pgui.html)
+* [Quick Start Guide](https://freemarker.apache.org/docs/pgui_quickstart.html)
+* [Configuration Reference](https://freemarker.apache.org/docs/pgui_config.html) for detailed configuration settings.
