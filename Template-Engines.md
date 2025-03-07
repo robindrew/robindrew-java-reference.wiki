@@ -78,8 +78,8 @@ template.process(dataMap, writer);
 ```
 
 
-
 Useful links:
 * [Programmers Guide](https://freemarker.apache.org/docs/pgui.html)
 * [Quick Start Guide](https://freemarker.apache.org/docs/pgui_quickstart.html)
 * [Configuration Reference](https://freemarker.apache.org/docs/pgui_config.html)
+
