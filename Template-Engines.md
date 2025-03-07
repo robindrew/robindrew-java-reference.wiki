@@ -62,7 +62,24 @@ config.setWrapUncheckedExceptions(true);
 config.setFallbackOnNullLoopVariable(false);
 ```
 
+Once the configuration is ready, we can write code to load templates and apply data to them.
+```java
+
+// Load the template by its path
+Template templage = config.getTemplate("freemarker/Test.template");
+
+// Populate data in a map to be applied to the template
+Map<String, Object> dataMap = new HashMap<>();
+dataMap.put("message", "Hello World");
+
+// Finally merge the template with data and provide a Writer for the output
+Writer writer = new StringWriter();
+template.process(dataMap, writer);
+```
+
+
+
 Useful links:
 * [Programmers Guide](https://freemarker.apache.org/docs/pgui.html)
 * [Quick Start Guide](https://freemarker.apache.org/docs/pgui_quickstart.html)
-* [Configuration Reference](https://freemarker.apache.org/docs/pgui_config.html) for detailed configuration settings.
+* [Configuration Reference](https://freemarker.apache.org/docs/pgui_config.html)
