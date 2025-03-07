@@ -111,6 +111,6 @@ context.setVariable("message", "Hello World");
 Writer writer = new StringWriter();
 engine.process(name, context, writer);
 ```
-
+Useful links:
 * [User Guide](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html)
 * [Standard Expression Syntax](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#standard-expression-syntax)
