@@ -28,7 +28,7 @@ Template template = engine.getTemplate("velocity/Test.template", "UTF-8");
 VelocityContext context = new VelocityContext();
 context.put("message", "Hello World");
 
-// Finally merge the template with context and provide a Writer for the output
+// Merge the template with context and provide a Writer for the output
 Writer writer = new StringWriter();
 template.merge(context, writer);
 ```
@@ -66,13 +66,13 @@ Once the configuration is ready, we can write code to load templates and apply d
 ```java
 
 // Load the template by its path
-Template templage = config.getTemplate("freemarker/Test.template");
+Template template = config.getTemplate("freemarker/Test.template");
 
 // Populate data in a map to be applied to the template
 Map<String, Object> dataMap = new HashMap<>();
 dataMap.put("message", "Hello World");
 
-// Finally merge the template with data and provide a Writer for the output
+// Merge the template with data and provide a Writer for the output
 Writer writer = new StringWriter();
 template.process(dataMap, writer);
 ```
@@ -83,3 +83,31 @@ Useful links:
 * [Quick Start Guide](https://freemarker.apache.org/docs/pgui_quickstart.html)
 * [Configuration Reference](https://freemarker.apache.org/docs/pgui_config.html)
 
+# Thymeleaf
+The first step to using Thymeleaf is to build the template engine.
+
+```java
+
+// Create a resolver to locate templates
+FileTemplateResolver resolver = new FileTemplateResolver();
+resolver.setCacheable(caching);
+resolver.setTemplateMode(TemplateMode.HTML);
+resolver.setPrefix(path);
+
+// Build the engine
+TemplateEngine engine = new TemplateEngine();
+engine.setTemplateResolver(resolver);
+
+```
+
+Once the engine is ready, we can write code to load templates and apply data to them.
+
+```java
+// Populate data in a map to be applied to the template
+Context context = new Context();
+context.setVariable("message", "Hello World");
+
+// Merge the template with data and provide a Writer for the output
+Writer writer = new StringWriter();
+engine.process(name, context, writer);
+```
