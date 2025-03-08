@@ -29,6 +29,8 @@ pool.release(instance);
 
 There is one other important aspect to this technique. The pre-allocated objects must be **mutable**. Working with primitive and enum fields is straight forward, but there will likely need to be an object pool for every other object type used!
 
+A key issue is that it is highly unlikely you will be able to use classes like String. Unless you already know all possible values a string can have (and they can fit in memory), you will need to create a mutable String equivalent data structure and pool it instead.
+
 This technique is not for the faint-hearted, and should only be necessary where data is being handled at exceptionally high volume (e.g. FX price updates).
 
 ## Multithreading
