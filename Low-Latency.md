@@ -36,7 +36,7 @@ This technique is not for the faint-hearted, and should only be necessary where 
 ## Multithreading
 Another fundamental feature of Java is its ability to perform multithreading. Performing operations in parallel is exceptionally useful and allows for applications to handle many different activities at the same time, improving performance significantly over single-threaded execution.
 
-Unfortunately the usual approach to threading results in a large amount of context-switching, an operation that is very costly when you are trying to optimize execution times.
+Unfortunately the usual approach to threading results in a large amount of context-switching, an operation that is very costly when you are trying to optimize for low latency.
 
 ### One Thread Per Core
 So our second optimization technique is to restrict the number of active threads to the number of available cores. Threads need to be coded with great care to prevent them context switching at all if possible.
