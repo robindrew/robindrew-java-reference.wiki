@@ -1,7 +1,9 @@
-The vast majority of Java applications do not need to be highly optimized, but there are certain situations when you need to handle an exceptionally high volume of data and need squeeze every last ounce of performance out of Java. There are a number of techniques to optimize Java for low latency, but they place significant restrictions on the code you can write.
+_This is a specialized topic, and will only be useful developers who need to do extreme optimization in Java!_
+
+The vast majority of Java applications do not need to be optimized for low latency. There are however certain situations when you need to handle an exceptionally high volume of data and need squeeze every last ounce of performance out of Java. There are a number of techniques to optimize for low latency, but they place significant restrictions on the code you can write.
 
 ## Garbage Collection
-The garbage collector is a fundamental features of the JVM. It is incredibly useful, but is also a black box and without careful tuning it can trigger the **nightmare 'stop-the-world' garbage collection**.
+The garbage collector is a fundamental feature of the JVM. It is incredibly useful, but is also a black box and without careful tuning it can trigger the **nightmare 'stop-the-world' garbage collection**.
 
 _When optimizing a Java application for low latency, it is import to make every effort to minimise garbage collection._
 
