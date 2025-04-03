@@ -111,6 +111,38 @@ context.setVariable("message", "Hello World");
 Writer writer = new StringWriter();
 engine.process(name, context, writer);
 ```
+
+## Templating Language
+
+```html
+
+<!-- Text -->
+<title th:text="${page.title}" />
+
+<!-- Foreach Loop -->
+<ul th:each="student: ${students}">
+   <li><span th:text="${student.name}"></li>
+</ul>
+
+<!-- Switch Statement -->
+<div th:switch="${time.unit}">
+   <span th:case="'MINUTES'" th:text="Minutes" /> 
+   <span th:case="'HOURS'"   th:text="Hours" /> 
+</div>
+
+<!-- If Unless Statement -->
+<td>
+    <span th:if="${student.gender} == 'M'"     th:text="Male" /> 
+    <span th:unless="${student.gender} == 'M'" th:text="Female" />
+</td>
+
+<!-- Selection (when using * this is a field of the selected object) -->
+<div th:object="${book}">
+  <span th:text="*{title}"></span>
+</div>
+
+```
+
 Useful links:
 * [User Guide](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html)
 * [Standard Expression Syntax](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#standard-expression-syntax)
