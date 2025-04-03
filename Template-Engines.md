@@ -112,7 +112,7 @@ Writer writer = new StringWriter();
 engine.process(name, context, writer);
 ```
 
-## Templating Language
+### Language Examples
 
 ```html
 
