@@ -24,6 +24,7 @@ public class WebServerApp {
 `@Component` - A class annotated as a component is automatically instantiated and registered as a bean if it is imported using `@ComponentScan`. Note that any parameters to the constructor selected will be injected by spring as if they were autowired, so need to be defined in a configuration.
 
 There are a few special types of component:
+* `@Configuration` - Marks the class as part of the initialisation layer.
 * `@Controller` - Marks the class as part of the presentation layer.
 * `@Repository` - Marks the class as part of the persistence layer.
 * `@Service` - Marks the class as part of the service layer.
