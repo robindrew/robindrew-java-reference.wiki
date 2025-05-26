@@ -24,7 +24,7 @@ When adding test dependencies to a Maven build, it is important to remember to s
   &lt;scope>test&lt;/scope>
 &lt;/dependency>
 </pre>
-For Gradle builds, the same is true, but we using the **testImplementation** directive instead.
+For Gradle builds, we use the **testImplementation** configuration.
 <pre>
 dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
