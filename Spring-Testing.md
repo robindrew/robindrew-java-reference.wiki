@@ -15,6 +15,18 @@ The SpringBootTest annotation provides the following features:
 * Component Scanning
 * Embedded Web Server Support
 
+## Starter Library
+When writing spring boot tests, you will almost always want to include the Spring Boot Test Starter library. It provides support for the following libraries out-of-the-box:
+* Spring Test
+* JUnit
+* AssertJ
+* Hamcrest
+* Mockito
+* JSON
+* XML
+
+This set of libraries covers most of the standard testing libraries you will need.
+
 ## Build Configuration
 When adding test dependencies to a build, it is important to remember to restrict the scope of the dependencies to ensure no test libraries end up getting packaged in the deployment artifacts.
 
