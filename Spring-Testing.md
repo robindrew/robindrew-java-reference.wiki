@@ -16,7 +16,10 @@ The SpringBootTest annotation provides the following features:
 * Embedded Web Server Support
 
 ## Build Configuration
-When adding test dependencies to a Maven build, it is important to remember to set the <b>scope</b> attribute to <b>test</b> to ensure no test libraries getting packaged in the build. 
+When adding test dependencies to a build, it is important to remember to restrict the scope of the dependencies to ensure no test libraries end up getting packaged in the deployment artifacts.
+
+### Maven Build Configuration
+For Maven builds we use the <b>scope</b> tag to restrict libraries to tests.
 <pre>
 &lt;dependency>
   &lt;groupId>org.springframework.boot&lt;/groupId>
@@ -24,6 +27,8 @@ When adding test dependencies to a Maven build, it is important to remember to s
   &lt;scope>test&lt;/scope>
 &lt;/dependency>
 </pre>
+
+### Gradle Build Configuration
 For Gradle builds, we use the **testImplementation** configuration.
 <pre>
 dependencies {
