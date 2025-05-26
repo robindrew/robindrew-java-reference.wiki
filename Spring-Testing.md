@@ -8,3 +8,9 @@ It does involve spring initialization so should be avoided where possible when w
 `SpringBootTest` - A class annotated with this is an **integration test**. It will load the entire spring Application Context, and consequently will likely include a significant startup cost.
 
 Integration tests should be run judiciously during development. Although it is essential to run them during the build pipeline, particularly before deployment in any environment, they should not be run routinely during day-to-day development.
+
+The SpringBootTest annotation provides the following features:
+* Auto Configuration
+* Application Properties Loading
+* Component Scanning
+
