@@ -117,9 +117,9 @@ The equivalent of wait/notify for locks is called a [Condition](https://docs.ora
 See the source code for [LinkedBlockingQueue](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/util/concurrent/LinkedBlockingQueue.html) for the classic example of using multiple conditions with a single lock.
 
 ### Fairness
-In locking, fairness determines whether threads are queued in order as they attempt to aquire the lock. By default locks are **not** fair as it is more performant. A non-fair lock allows threads to attempt to aquire the lock as they arrive, which means that a thread could _steal_ the lock if it arrives just as the lock is released. Fair locking enforces ordering of threads, stealing is not possible.
+In locking, fairness determines whether threads are guaranteed to queue up and aquire a lock in the order they arrived. By default locks are **not** fair as it is more performant. A non-fair lock allows threads to attempt to aquire the lock as they arrive, which means that a thread could _steal_ the lock if it arrives just as the lock is released, regardless of how many other threads are waiting. Fair locking enforces ordering of threads, stealing is not possible.
 
-All synchronized blocks are use non-fair locking. Locks are non-fair in the default constructor, but an alternative constructor provides the option to enable fairness.
+All synchronized blocks are use non-fair locking. Also Locks are non-fair in the default constructor, however an alternative constructor provides the option to enable fairness.
 
 ### Reentrancy
 Reentrancy is simply the concept of allowing a lock to be aquired more than once by a thread that already holds it. A counter marks how many times the thread has aquired the same lock. Each call to release the lock decrements the counter, but it is only actually released when the counter reaches zero. All locks and the synchronized block are reentrant.
