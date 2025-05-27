@@ -1,6 +1,6 @@
 There are three types of test when developing a Spring application:
 * **Unit Tests** - classic unit tests that do not rely on spring annotations or features. These are the fastest tests.
-* **Spring Tests** - tests that use the `@ContextConfiguration` to initialize the Application Context to load a few specific beans and features. These are slower than traditional unit tests so often referred to as lightweight integration tests.
+* **Spring Tests** - tests that use the `@ContextConfiguration` to initialize the Application Context to load a few specific beans and features. These are slower than traditional unit tests so often referred to as lightweight integration tests. These can include **slice** tests.
 * **Spring Integration Tests** - tests that use the `@SpringBootTest` to initialize the full Application Context. These should be treated as full integration tests as they can be very slow.
 
 ## ContextConfiguration
@@ -18,6 +18,21 @@ The SpringBootTest annotation provides the following features:
 * Application Properties Loading
 * Component Scanning
 * Embedded Web Server Support
+
+## Slice Tests
+To make it easier to write lightweight Spring tests that don't initialise the entire Application Context, there are also a set of annotations useful for slice testing. These are the most common:
+
+* @JsonTest - For testing JSON serialization/deserialization.
+* @RestClientTest - For testing web REST clients.
+* @WebMvcTest - For testing web MVC controllers and components.
+* @WebFluxTest - The testing WebFlux (reactive) web controllers and components.
+* @JdbcTest - For testing JDBC-based components.
+* @DataJpaTest - For testing JPA repositories.
+* @DataMongoTest - For testing Spring Data MongoDB repositories.
+* @DataRedisTest - For testing Spring Data Redis repositories.
+* @DataNeo4jTest - For testing Spring Data Neo4j repositories.
+* @DataCassandraTest - For testing Spring Data Cassandra repositories.
+* @LdapTest - For testing LDAP integrations.
 
 ## Spring Boot Starter Test Library
 [Maven Library](https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-test) \ `spring-boot-starter-test`
