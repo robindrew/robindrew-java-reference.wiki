@@ -30,7 +30,7 @@ When writing spring boot tests, you will almost always want to include the Sprin
 This covers most of the standard testing libraries you will need.
 
 ## Build Configuration
-When adding test dependencies to a build, it is important to remember to restrict the scope of the dependencies to ensure no test libraries end up getting packaged in the deployment artifacts.
+When adding test dependencies to a build, it is important to remember to restrict the scope of the dependencies to ensure no test libraries end up getting packaged in the deployment artifacts and just generally to promote loose coupling.
 
 ### Maven Build Configuration
 For Maven builds we use the <b>scope</b> tag to restrict libraries to tests.
