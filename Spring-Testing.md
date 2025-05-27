@@ -70,3 +70,15 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
 }
 </pre>
+
+## Annotation Summary
+
+| Annotation  | Description |
+| ------------- | ------------- |
+| `@SpringBootTest` | An integration test that initialises the full application.  |
+| `@ContextConfiguration` | A lightweight integration test that initialises specific beans and features.  |
+| `@MockBean` | A mock bean.  |
+| `@SpyBean` | A partial mock over an existing bean.  |
+| `@TestPropertySource` | Control properties loaded for the test.  |
+
+
