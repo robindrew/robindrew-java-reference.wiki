@@ -20,7 +20,7 @@ The SpringBootTest annotation provides the following features:
 * Embedded Web Server Support
 
 ## Slice Tests
-To make it easier to write lightweight Spring tests that don't initialise the entire Application Context, there are also a set of annotations useful for slice testing. These are the most common:
+To make it easier to write lightweight Spring tests that don't initialise the entire Application Context, there are also a set of annotations useful for slice testing:
 
 * @JsonTest - For testing JSON serialization/deserialization.
 * @RestClientTest - For testing web REST clients.
