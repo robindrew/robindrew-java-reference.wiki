@@ -15,7 +15,9 @@ The SpringBootTest annotation provides the following features:
 * Component Scanning
 * Embedded Web Server Support
 
-## Starter Library
+## Spring Boot Starter Test Library
+`spring-boot-starter-test` / [Maven Repository](https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-test)
+
 When writing spring boot tests, you will almost always want to include the Spring Boot Test Starter library. It provides support for the following libraries out-of-the-box:
 * Spring Test
 * JUnit
