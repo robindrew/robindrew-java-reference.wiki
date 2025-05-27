@@ -1,3 +1,4 @@
+Writing tests when developing a Spring application can be quite complicated. As Spring applications require the appropriate beans to be initialised
 
 ## ContextConfiguration
 `ContextConfiguration` - A class annotated with this can be considered a **lightweight integration test**. It is used to target loading specific configuration(s) for use in a test. It is a general Spring feature, and not specific to Spring Boot.
