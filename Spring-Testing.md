@@ -1,7 +1,7 @@
 There are three types of test when developing a Spring application:
-* Unit Tests - tests that do not rely on spring annotations. These are the fastest tests.
-* Spring Context Tests - tests that require initialization of a few specific beans, minimal Spring features. These are slower than traditional unit tests, often referred to as lightweight integration tests.
-* Spring Integration Tests - tests that require initialization of the full Application Context (including properties files etc). These are useful only as integration tests as they can be very slow.
+* Unit Tests - classic unit tests that do not rely on spring annotations or features. These are the fastest tests.
+* Spring Context Tests - tests that require initialization of a few specific beans, minimal Spring features. These are slower than traditional unit tests, as they have the overhead of Spring initialization. Also referred to as lightweight integration tests.
+* Spring Integration Tests - tests that require initialization of the full Application Context and include properties files etc. These are useful only as integration tests as they can be very slow.
 
 ## ContextConfiguration
 `ContextConfiguration` - A class annotated with this can be considered a **lightweight integration test**. It is used to target loading specific configuration(s) for use in a test. It is a general Spring feature, and not specific to Spring Boot.
