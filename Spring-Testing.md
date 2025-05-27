@@ -33,6 +33,18 @@ To make it easier to write lightweight Spring tests that don't initialise the en
 * @DataNeo4jTest - For testing Spring Data Neo4j repositories.
 * @DataCassandraTest - For testing Spring Data Cassandra repositories.
 * @LdapTest - For testing LDAP integrations.
+* @WireMockTest - For testing with WireMock enabled.
+
+
+## JUnit Extensions
+JUnit 5 introduced an extension mechanism that allows the registration of one or more extensions for a given test. These are registered using the `@ExtendsWith` annotation:
+
+* `SpringExtension.class` - enable support for Spring, included in @SpringBootTest and most slice test annotations.
+* `MockitoExtension.class` - enable Mockito support.
+* `WireMockExtension.class` - enable WireMock support (included in @WireMockTest).
+* `SoftAssertionsExtension.class` - enable AssertJ soft assertions support.
+
+
 
 ## Spring Boot Starter Test Library
 [Maven Library](https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-test) \ `spring-boot-starter-test`
@@ -72,13 +84,25 @@ dependencies {
 </pre>
 
 ## Annotation Summary
+Make sure you are familiar with all the fundamental testing annotations used in Spring.
 
 | Annotation  | Description |
 | ------------- | ------------- |
 | `@SpringBootTest` | An integration test that initialises the full application.  |
 | `@ContextConfiguration` | A lightweight integration test that initialises specific beans and features.  |
+| `@ExtendsWith` | Used to register any JUnit 5 extension.  |
+| `@ActiveProfiles` | Activate specific profiles for the test.  |
+| `@TestPropertySource` | Add or override properties for the test.  |
+| `@DirtiesContext` | Indicates the Application Context has been 'dirtied' and requires reloading for subsequent tests.  |
 | `@MockBean` | A mock bean.  |
 | `@SpyBean` | A partial mock over an existing bean.  |
-| `@TestPropertySource` | Control properties loaded for the test.  |
+| `@Test` | Marks a method as a test.  |
+| `@BeforeEach` | Run a method before each test starts.  |
+| `@AfterEach` | Run a method after each test finishes.  |
+| `@BeforeAll` | Run a method once before any test starts.  |
+| `@AfterAll` | Run a method once after all tests finish.  |
+
+
+
 
 
