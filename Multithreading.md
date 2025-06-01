@@ -117,7 +117,7 @@ The equivalent of wait/notify for locks is called a [Condition](https://docs.ora
 See the source code for [LinkedBlockingQueue](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/util/concurrent/LinkedBlockingQueue.html) for the classic example of using multiple conditions with a single lock.
 
 ### Fairness
-In locking, fairness determines whether threads are guaranteed to queue up and aquire a lock in the order they arrived. By default locks are **not** fair as it is more performant. A non-fair lock allows threads to attempt to aquire the lock as they arrive, which means that a thread could _steal_ the lock if it arrives just as the lock is released, regardless of how many other threads are waiting. Fair locking enforces ordering of threads, stealing is not possible.
+In locking, fairness determines whether threads are guaranteed to queue up and aquire a lock in the order they arrived. By default locks are **not** fair as it is more performant. A non-fair lock allows threads to attempt to aquire the lock as they arrive, which means that a thread could _steal_ the lock if it arrives just as the lock is released, regardless of how many other threads are waiting. Fair locking disables this optimisation, ensuring threads only aquire the lock in the order in which they arrived chronologically.
 
 All synchronized blocks are use non-fair locking. Also Locks are non-fair in the default constructor, however an alternative constructor provides the option to enable fairness.
 
