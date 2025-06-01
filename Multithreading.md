@@ -77,7 +77,7 @@ public void increment() {
 Although this is much more verbose, it is very flexible in usage as the lock does not need to be locked and unlocked in the same method
 
 ### ReentrantReadWriteLock
-The greatest flexibility is afforded by the [ReentrantReadWriteLock](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html). It provides two locks, a read lock that allows thread-safe simultanious access for any number of threads, and an associated write lock which allows only single-threaded access.
+The greatest flexibility is afforded by the [ReentrantReadWriteLock](https://docs.oracle.com/en/java/javase/23/docs//api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html). It provides two locks, a read lock that allows simultanious access for any number of threads, and an associated write lock by contrast only allows access to a single thread at a time (like the synchronized block), while also preventing any other thread aquiring the read lock.
 
 ```java
 private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
